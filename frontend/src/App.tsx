@@ -1,18 +1,20 @@
-import { useEffect } from 'react';
-import { api } from './api/client';
-import type { AuthResponse } from './types';
+import { Routes, Route, Navigate } from 'react-router';
+import { ProtectedRoute } from './components/ProtectedRoute';
 
 function App() {
-  useEffect(() => {
-    api.post<AuthResponse>('/api/auth/login', {
-      email: 'flavia@email.com',
-      password: '123456',
-    })
-      .then((res) => console.log('Token:', res.data.token))
-      .catch((err) => console.error('Erro:', err));
-  }, []);
+  return (
+    <Routes>
+      {/* públicas */}
+      <Route path="/login" element={<h1>Login</h1>} />
+      <Route path="/register" element={<h1>Cadastro</h1>} />
 
-  return <h1 className="text-2xl font-bold p-8">FinTrack</h1>;
+      {/* protegidas: tudo aqui dentro passa pelo ProtectedRoute */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<Navigate to="/transactions" replace />} />
+        <Route path="/transactions" element={<h1>Transações</h1>} />
+      </Route>
+    </Routes>
+  );
 }
 
 export default App;
