@@ -1,0 +1,47 @@
+import { createBrowserRouter } from "react-router";
+import { LoginPage } from "../frontend/src/pages/LoginPage"
+import { RegisterPage } from "../frontend/src/pages/RegisterPage"
+import { ProtectedRoute } from "../frontend/src/components/ProtectedRoute"
+import { AppLayout } from "../frontend/src/components/AppLayout"
+import { Navigate } from 'react-router';
+
+export const router = createBrowserRouter([
+  { 
+    path: '/login', 
+    element: <LoginPage />, 
+    errorElement: <p>Erro</p> },
+  { 
+    path: '/register', 
+    element: <RegisterPage />, 
+    errorElement: <p>Erro</p> },
+  {
+    element: <ProtectedRoute />,
+    errorElement: <p>Erro</p>,
+    children: [
+      {
+        element: <AppLayout />,
+        children: [
+          { 
+            path: '/', 
+            element: <Navigate to="/dashboard" replace /> },
+          { 
+            path: '/dashboard', 
+            element: <h1>Dashboard</h1> 
+          },
+          { 
+            path: '/transactions', 
+            element: <h1>Transações</h1> 
+          },
+          { 
+            path: '/categories', 
+            element: <h1>Categorias</h1> 
+          },
+          
+        ],
+      },
+    ],
+  },
+  { 
+    path: '*', 
+    element: <p>Erro</p> },
+]);

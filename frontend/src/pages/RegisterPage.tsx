@@ -28,7 +28,7 @@ export function RegisterPage() {
     setErroDoCadastro(null); // limpa o erro anterior
     try{
         await registerUser(data.name, data.email, data.password);
-        navigate('/transactions');
+        navigate('/dashboard');
     }
     catch(error){
         if(isAxiosError(error)){

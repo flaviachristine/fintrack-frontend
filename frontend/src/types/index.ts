@@ -36,5 +36,12 @@ export type MonthlySummary ={
 }
 
 export type AuthResponse ={
+    name: string;
+    email: string;
     token: string;
 }
+
+export type AuthUser = {
+  name: string;
+  email: string;
+};

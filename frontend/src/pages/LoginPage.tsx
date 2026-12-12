@@ -27,7 +27,7 @@ export function LoginPage() {
     setErroDoLogin(null); // limpa o erro anterior
     try{
         await login(data.email, data.password);
-        navigate('/transactions');
+        navigate('/dashboard');
     }
     catch{
         setErroDoLogin("Email ou senha inválidos")
