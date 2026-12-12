@@ -3,6 +3,7 @@ import { MonthPicker } from '../components/MonthPicker';
 import { getCurrentMonth } from '../utils/month';
 import { useTransactions } from '../hooks/useTransactions';
 import { AlertTriangle, InboxIcon, LoaderIcon, PlusIcon, ReceiptIcon, ReceiptTextIcon } from 'lucide-react';
+import { formatCurrency, formatDate } from '../utils/format';
 
 export function TransactionsPage() {
 
@@ -48,9 +49,23 @@ export function TransactionsPage() {
                 </div>
             )}
             {data && data.length > 0 &&(
-                <div className="flex items-center justify-center gap-2 py-12 text-gray-500">
-                    <p>Existem {data.length} transações</p>
-                </div>
+                <table className='w-full'>
+                    <thead>
+                        <tr>
+                            <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Data</th>
+                            <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Descrição</th>
+                            <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>{data?.map((transaction) =>  (
+                        <tr key={transaction.id} className='border-t border-gray-100'>
+                            <td className='border-t border-gray-100 px-4.5 py-5'>{formatDate(transaction.date)}</td>
+                            <td className='border-t border-gray-100 px-4.5 py-5'>{transaction.description}</td>
+                            <td className='border-t border-gray-100 px-4.5 py-5'>{formatCurrency(transaction.amount)}</td>
+                        </tr>
+                                
+                    ))}</tbody>
+                </table>
             )}
         </div>
 
