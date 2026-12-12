@@ -4,6 +4,7 @@ import { RegisterPage } from "../frontend/src/pages/RegisterPage"
 import { ProtectedRoute } from "../frontend/src/components/ProtectedRoute"
 import { AppLayout } from "../frontend/src/components/AppLayout"
 import { Navigate } from 'react-router';
+import { CategoriesPage } from "./src/pages/CategoriesPage";
 
 export const router = createBrowserRouter([
   { 
@@ -34,7 +35,7 @@ export const router = createBrowserRouter([
           },
           { 
             path: '/categories', 
-            element: <h1>Categorias</h1> 
+            element: <CategoriesPage/>
           },
           
         ],
