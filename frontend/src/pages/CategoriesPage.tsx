@@ -5,7 +5,7 @@ export function CategoriesPage() {
   const { data, isLoading } = useCategories();
 
   if (isLoading) {
-    return <p className="items-center align-middle">Carregando...<LoaderIcon/></p>
+    return <span className="items-center align-middle"><p>Carregando...</p><LoaderIcon/></span>
   }
 
   return (

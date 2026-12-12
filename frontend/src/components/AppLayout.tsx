@@ -30,7 +30,7 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-200">
+    <div className="flex min-h-screen bg-gray-100">
     
       <aside className="w-65 bg-[#073E34] text-white flex flex-col p-4">
 
@@ -83,7 +83,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="w-fit  mt-8 ml-8">
+        <main className="flex-1 mt-8 ml-8">
           <Outlet />
         </main>
       </div>

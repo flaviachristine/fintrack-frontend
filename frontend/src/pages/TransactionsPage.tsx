@@ -1,0 +1,59 @@
+import { useState } from 'react';
+import { MonthPicker } from '../components/MonthPicker';
+import { getCurrentMonth } from '../utils/month';
+import { useTransactions } from '../hooks/useTransactions';
+import { AlertTriangle, InboxIcon, LoaderIcon, PlusIcon, ReceiptIcon, ReceiptTextIcon } from 'lucide-react';
+
+export function TransactionsPage() {
+
+  const [month, setMonth] = useState(getCurrentMonth());
+  const { data, isLoading, isError } = useTransactions(month);
+
+
+  return (
+    <div className='flex-1 flex-col w-full'>
+        <header className="flex justify-between items-center">
+            <div>
+                <h1 className='text-2xl font-bold'>Transações</h1>
+                <span className='text-md text-gray-600'>Acompanhe todas as entradas e saídas</span>
+            </div>
+            <div className='mr-8'>
+                <MonthPicker value={month} onChange={setMonth} {...isLoading &&  <span className="items-center justify-center"><p>Carregando...</p><LoaderIcon/></span>}/>
+            </div>
+        </header>
+        <div className='flex justify-end'>
+            <button className='bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mr-8 mt-4'>
+                <PlusIcon/>
+                <span>Adicionar transação</span>
+            </button>
+        </div>
+        
+        <div className='bg-white rounded-2xl shadow-sm overflow-hidden mt-6'>
+            {isLoading && (
+                <div className="flex items-center justify-center gap-2 py-12 text-gray-500">
+                    <LoaderIcon className="animate-spin" />
+                    <p>Carregando...</p>
+                </div>
+            )}
+            {isError && (
+                <div className="flex items-center justify-center gap-2 py-12 text-red-500">
+                    <AlertTriangle />
+                    <p>Ocorreu um erro inesperado</p>
+                </div>
+            )}
+            {!isLoading && data?.length === 0 &&(
+                <div className="flex items-center justify-center gap-2 py-12 text-gray-500">
+                    <InboxIcon/>
+                    <p>Nenhuma transação encontrada</p>
+                </div>
+            )}
+            {data && data.length > 0 &&(
+                <div className="flex items-center justify-center gap-2 py-12 text-gray-500">
+                    <p>Existem {data.length} transações</p>
+                </div>
+            )}
+        </div>
+
+    </div>
+  );
+}

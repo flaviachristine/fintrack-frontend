@@ -5,6 +5,7 @@ import { ProtectedRoute } from "../frontend/src/components/ProtectedRoute"
 import { AppLayout } from "../frontend/src/components/AppLayout"
 import { Navigate } from 'react-router';
 import { CategoriesPage } from "./src/pages/CategoriesPage";
+import { TransactionsPage } from "./src/pages/TransactionsPage";
 
 export const router = createBrowserRouter([
   { 
@@ -31,7 +32,7 @@ export const router = createBrowserRouter([
           },
           { 
             path: '/transactions', 
-            element: <h1>Transações</h1> 
+            element: <TransactionsPage/>
           },
           { 
             path: '/categories', 
