@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/client';
 import type { TransactionRequest } from '../types';
 
-export function UpdateTransaction() {
+export function useUpdateTransaction() {
     const queryClient = useQueryClient();
 
     return useMutation({
