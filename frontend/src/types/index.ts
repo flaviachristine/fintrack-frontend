@@ -16,6 +16,13 @@ export type Transaction = {
     categoryId: number;
     categoryName: string;
 }
+export type TransactionRequest = {
+    description: string;
+    amount: number;
+    type: TransactionType;
+    date: string;
+    categoryId: number;
+}
 
 export type Summary ={
     totalIncome: number;

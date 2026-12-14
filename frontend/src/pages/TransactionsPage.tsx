@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MonthPicker } from '../components/MonthPicker';
 import { TypeBadge } from '../components/TypeBadge';
+import { TransactionFormModal } from '../components/TransactionFormModal';
 import { getCurrentMonth } from '../utils/month';
 import { useTransactions } from '../hooks/useTransactions';
 import { useCategories } from '../hooks/useCategories';
@@ -12,6 +13,7 @@ export function TransactionsPage() {
   const [month, setMonth] = useState(getCurrentMonth());
   const { data, isLoading, isError } = useTransactions(month);
   const { data: categories} = useCategories();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
 
   return (
@@ -26,7 +28,7 @@ export function TransactionsPage() {
             </div>
         </header>
         <div className='flex justify-end'>
-            <button className='bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mt-4'>
+            <button className='bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mt-4' onClick={() => setIsModalOpen(true)}>
                 <PlusIcon/>
                 <span>Adicionar transação</span>
             </button>
@@ -51,6 +53,7 @@ export function TransactionsPage() {
                     <p>Nenhuma transação encontrada</p>
                 </div>
             )}
+            
             {data && data.length > 0 &&(
                 <table className='w-full'>
                     <thead>
@@ -79,6 +82,10 @@ export function TransactionsPage() {
             )}
         </div>
 
+            {isModalOpen && (
+                <TransactionFormModal onClose={() => setIsModalOpen(false)} />  
+            )}
     </div>
+    
   );
 }
