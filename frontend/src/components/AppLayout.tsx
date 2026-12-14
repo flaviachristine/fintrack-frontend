@@ -83,7 +83,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 mt-8 ml-8">
+        <main className="flex-1 p-8">
           <Outlet />
         </main>
       </div>
