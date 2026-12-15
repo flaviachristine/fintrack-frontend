@@ -6,6 +6,11 @@ export type Category = {
     type: TransactionType;
     color: string | null;
 }
+export type CategoryRequest = {
+    name: string;
+    type: TransactionType;
+    color: string | null;
+}
 
 export type Transaction = {
     id: number;
