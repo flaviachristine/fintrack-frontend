@@ -6,11 +6,11 @@ export function useDeleteCategory() {
 
     return useMutation({
         mutationFn: async ({id}: { id: number }) => {
-            const { data } = await api.delete(`api/categories/${id}`);
+            const { data } = await api.delete(`/api/categories/${id}`);
             return data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['categories.'] });
+            queryClient.invalidateQueries({ queryKey: ['categories'] });
         },
     });
 }

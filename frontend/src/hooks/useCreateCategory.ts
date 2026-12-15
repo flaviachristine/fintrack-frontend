@@ -7,7 +7,7 @@ export function useCreateCategory() {
 
     return useMutation({
         mutationFn: async (newCategory: CategoryRequest) => {
-            const { data } = await api.post('api/categories', newCategory);
+            const { data } = await api.post('/api/categories', newCategory);
             return data;
         },
         onSuccess: () => {

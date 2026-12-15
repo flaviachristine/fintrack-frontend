@@ -1,17 +1,30 @@
 import { useCategories } from "../hooks/useCategories";
-import { useState } from 'react';
-import { MonthPicker } from '../components/MonthPicker';
 import { TypeBadge } from '../components/TypeBadge';
-import { TransactionFormModal } from '../components/TransactionFormModal';
-import { getCurrentMonth } from '../utils/month';
-import { useTransactions } from '../hooks/useTransactions';
 import { AlertTriangle, InboxIcon, LoaderIcon, PencilIcon, PlusIcon, TagIcon, TrashIcon} from 'lucide-react';
-import { formatCurrency, formatDate } from '../utils/format';
-import { useDeleteTransaction } from '../hooks/useDeleteTransactions';
-import type { Transaction } from '../types';
+import { useState } from "react";
+import type { Category } from "../types";
+import { useDeleteCategory } from '../hooks/useDeleteCategory';
+
+
 
 export function CategoriesPage() {
   const { data, isLoading, isError } = useCategories();
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+    const deleteCategory = useDeleteCategory();
+  
+
+  function handleDelete(id: number) {
+    window.confirm('Tem certeza que deseja excluir esta categoria?') &&
+    
+    deleteCategory.mutate({ id });
+    
+  }
+
+  function handleEdit(category: Category) {
+      setEditingCategory(category);
+      setIsModalOpen(true);
+    }
 
   if (isLoading) {
     return <span className="items-center align-middle"><p>Carregando...</p><LoaderIcon/></span>
@@ -25,7 +38,7 @@ export function CategoriesPage() {
             <span className='text-lg text-gray-600'>Gerencie suas categorias de transações</span>
           </div> 
         <div className='flex justify-end'>
-            <button className='cursor-pointer bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mt-4' onClick={() => {setIsModalOpen(true); setEditingTransaction(null)}}>
+            <button className='cursor-pointer bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mt-4' onClick={() => {setIsModalOpen(true); setEditingCategory(null)}}>
                 <PlusIcon/>
                 <span>Adicionar categoria</span>
             </button>
@@ -61,10 +74,10 @@ export function CategoriesPage() {
                   <p className="text-gray-600"><TypeBadge type={category.type} /></p>
                 </div>
                 <div className="flex gap-2 ml-auto">
-                  <button className="cursor-pointer" onClick={() => {}}>
+                  <button className="cursor-pointer" onClick={() => { handleEdit(category) }}>
                     <PencilIcon color="#E2E8F0" />
                   </button>
-                  <button className="cursor-pointer" onClick={() => {}}>
+                  <button className="cursor-pointer" onClick={() => { handleDelete(category.id) }}>
                     <TrashIcon color="#E2E8F0" />
                   </button>
                 </div>

@@ -7,12 +7,11 @@ export function useUpdateCategory() {
 
     return useMutation({
         mutationFn: async ({id, dado}: { id: number; dado: CategoryRequest }) => {
-            const { data } = await api.put(`api/categories/${id}`, dado);
+            const { data } = await api.put(`/api/categories/${id}`, dado);
             return data;
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['categories'] });
-            queryClient.invalidateQueries({ queryKey: ['transactions'] });
         },
     });
 }
