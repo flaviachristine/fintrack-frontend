@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { useCategories } from '../hooks/useCategories';
 import { useCreateTransaction } from '../hooks/useCreateTransaction';
 import { getToday } from '../utils/month';
+import type { Transaction } from '../types';
+import { useUpdateTransaction } from '../hooks/useUpdateTransaction';
 
 
 const transactionSchema = z.object({
@@ -19,17 +21,24 @@ type TransactionForm = z.infer<typeof transactionSchema>;
 
 type TransactionFormModalProps = {
   onClose: () => void;
+  transaction?: Transaction | null;
 };
 
-export function TransactionFormModal({ onClose }: TransactionFormModalProps) {
+export function TransactionFormModal({ onClose, transaction }: TransactionFormModalProps) {
 
     const { data: categories} = useCategories();
     const createTransaction = useCreateTransaction();
-
+    const updateTransaction = useUpdateTransaction();
 
   const { register, handleSubmit, watch, setValue, resetField, formState: { errors } } = useForm<TransactionForm>({
     resolver: zodResolver(transactionSchema),
-    defaultValues: {
+    defaultValues: transaction ? {
+      description: transaction.description,
+      amount: transaction.amount,
+      type: transaction.type,
+      date: transaction.date,
+      categoryId: transaction.categoryId
+    } : {
       type: 'EXPENSE',
       date: getToday(), 
     },
@@ -37,15 +46,20 @@ export function TransactionFormModal({ onClose }: TransactionFormModalProps) {
 
   const selectedType = watch('type');
   const filteredCategories = categories?.filter(category => category.type === selectedType);
+  const isEditing = !!transaction;
 
   function onSubmit(data: TransactionForm) {
-    createTransaction.mutate(data, {onSuccess: onClose})
+  if (transaction) {
+    updateTransaction.mutate({ id: transaction.id, dado: data }, { onSuccess: onClose });
+  } else {
+    createTransaction.mutate(data, { onSuccess: onClose });
   }
+}
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
       <div className="bg-white rounded-3xl p-7 w-full max-w-lg">
-        <h2 className="text-xl font-semibold mb-6">Nova transação</h2>
+        <h2 className="text-xl font-semibold mb-6">{isEditing ? 'Editar transação' : 'Nova transação'}</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
 
@@ -93,8 +107,8 @@ export function TransactionFormModal({ onClose }: TransactionFormModalProps) {
           
 
           <div className="flex justify-end gap-3 mt-2">
-            <button type="button" onClick={onClose} className="p-4 border border-[#E2E8F0] rounded-xl text-xs font-medium">Cancelar</button>
-            <button type="submit" disabled={createTransaction.isPending} className="p-4 bg-[#059669] rounded-xl text-white text-xs font-semibold">Salvar</button>
+            <button type="button" onClick={onClose} className="p-4 border border-[#E2E8F0] rounded-xl text-xs font-medium cursor-pointer">Cancelar</button>
+            <button type="submit" disabled={createTransaction.isPending || updateTransaction.isPending} className="p-4 bg-[#059669] rounded-xl text-white text-xs font-semibold cursor-pointer">Salvar</button>
           </div>
 
         </form>

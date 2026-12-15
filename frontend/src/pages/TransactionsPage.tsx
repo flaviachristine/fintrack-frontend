@@ -5,8 +5,10 @@ import { TransactionFormModal } from '../components/TransactionFormModal';
 import { getCurrentMonth } from '../utils/month';
 import { useTransactions } from '../hooks/useTransactions';
 import { useCategories } from '../hooks/useCategories';
-import { AlertTriangle, InboxIcon, LoaderIcon, PlusIcon} from 'lucide-react';
+import { AlertTriangle, InboxIcon, LoaderIcon, PencilIcon, PlusIcon, TrashIcon} from 'lucide-react';
 import { formatCurrency, formatDate } from '../utils/format';
+import { useDeleteTransaction } from '../hooks/useDeleteTransactions';
+import type { Transaction } from '../types';
 
 export function TransactionsPage() {
 
@@ -14,7 +16,20 @@ export function TransactionsPage() {
   const { data, isLoading, isError } = useTransactions(month);
   const { data: categories} = useCategories();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const deleteTransaction = useDeleteTransaction();
+  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
 
+  function handleDelete(id: number) {
+    window.confirm('Tem certeza que deseja excluir esta transação?') &&
+    
+    deleteTransaction.mutate({ id });
+    
+  }
+
+    function handleEdit(transaction: Transaction) {
+      setEditingTransaction(transaction);
+      setIsModalOpen(true);
+    }
 
   return (
     <div className='w-full'>
@@ -28,7 +43,7 @@ export function TransactionsPage() {
             </div>
         </header>
         <div className='flex justify-end'>
-            <button className='bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mt-4' onClick={() => setIsModalOpen(true)}>
+            <button className='cursor-pointer bg-[#059669] p-4 rounded-lg flex flex-row gap-2 text-white font-semibold mt-4' onClick={() => {setIsModalOpen(true); setEditingTransaction(null)}}>
                 <PlusIcon/>
                 <span>Adicionar transação</span>
             </button>
@@ -62,19 +77,28 @@ export function TransactionsPage() {
                             <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Descrição</th>
                             <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Categoria</th>
                             <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Tipo</th>
-                            <th className='text-right text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Valor</th>
+                            <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Valor</th>
+                            <th className='text-left text-xs uppercase text-gray-400 font-medium px-4.5 py-5'>Ações</th>
                         </tr>
                     </thead>
                     <tbody>{data?.map((transaction) => {
                         const isIncome = transaction.type === 'INCOME';
                         const color = categories?.find((category) => category.id === transaction.categoryId)?.color;
                         return (
-                            <tr key={transaction.id} className='border-t border-gray-100'>
+                            <tr key={transaction.id} className='border-t border-gray-100 '>
                                 <td className='border-t border-gray-100 px-4.5 py-5'>{formatDate(transaction.date)}</td>
                                 <td className='border-t border-gray-100 px-4.5 py-5'>{transaction.description}</td>
                                 <td className='border-t border-gray-100 px-4.5 py-5'><span className="flex items-center gap-2"><span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: color || undefined }}></span> {transaction.categoryName}</span></td>
                                 <td className='border-t border-gray-100 px-4.5 py-5'><TypeBadge type={transaction.type} /></td>
-                                <td className={`border-t border-gray-100 px-4.5 py-5 font-semibold text-right ${isIncome ? 'text-[#007A55]' : 'text-[#E7000B]'}`}>{formatCurrency(transaction.amount)}</td>
+                                <td className={`border-t border-gray-100 px-4.5 py-5 font-semibold text-left ${isIncome ? 'text-[#007A55]' : 'text-[#E7000B]'}`}>{formatCurrency(transaction.amount)}</td>
+                                <td className='border-t border-gray-100 px-4.5 py-5 font-semibold text-left'>
+                                    <button className='mr-4 cursor-pointer' onClick={() => handleEdit(transaction)}>
+                                        <PencilIcon color="#E2E8F0" />
+                                    </button>
+                                    <button className='cursor-pointer' onClick={() => handleDelete(transaction.id)}>
+                                        <TrashIcon color="#E2E8F0" />
+                                    </button>
+                                </td>
                             </tr>
                         );
                     })}</tbody>
@@ -83,7 +107,7 @@ export function TransactionsPage() {
         </div>
 
             {isModalOpen && (
-                <TransactionFormModal onClose={() => setIsModalOpen(false)} />  
+                <TransactionFormModal transaction={editingTransaction} onClose={() => {setIsModalOpen(false); setEditingTransaction(null);}} />  
             )}
     </div>
     
