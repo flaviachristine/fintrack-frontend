@@ -1,5 +1,6 @@
 import { useCategories } from "../hooks/useCategories";
 import { TypeBadge } from '../components/TypeBadge';
+import { CategoryFormModal } from '../components/CategoryFormModal';
 import { AlertTriangle, InboxIcon, LoaderIcon, PencilIcon, PlusIcon, TagIcon, TrashIcon} from 'lucide-react';
 import { useState } from "react";
 import type { Category } from "../types";
@@ -11,7 +12,7 @@ export function CategoriesPage() {
   const { data, isLoading, isError } = useCategories();
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-    const deleteCategory = useDeleteCategory();
+  const deleteCategory = useDeleteCategory();
   
 
   function handleDelete(id: number) {
@@ -61,7 +62,7 @@ export function CategoriesPage() {
             {!isLoading && data?.length === 0 &&(
                 <div className="flex items-center justify-center gap-2 py-12 text-gray-500">
                     <InboxIcon/>
-                    <p>Nenhuma transação encontrada</p>
+                    <p>Nenhuma categoria encontrada</p>
                 </div>
             )}
           </div>
@@ -72,7 +73,7 @@ export function CategoriesPage() {
                 <div className="flex flex-col gap-2 items-start">
                   <h3 className="text-lg font-semibold">{category.name}</h3>
                   <p className="text-gray-600"><TypeBadge type={category.type} /></p>
-                </div>
+                </div>.................................. ........................
                 <div className="flex gap-2 ml-auto">
                   <button className="cursor-pointer" onClick={() => { handleEdit(category) }}>
                     <PencilIcon color="#E2E8F0" />
@@ -84,6 +85,9 @@ export function CategoriesPage() {
               </div>
             ))}
             </div>
+            {isModalOpen && (
+              <CategoryFormModal category={editingCategory} onClose={() => {setIsModalOpen(false); setEditingCategory(null);}} />  
+            )}
     </div>
   );
 }
