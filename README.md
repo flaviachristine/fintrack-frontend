@@ -14,7 +14,7 @@ Este é o **frontend** do FinTrack. A API está em [fintrack-api](https://github
 <!-- Coloque os prints na pasta docs/ e ajuste os nomes dos arquivos -->
 | Dashboard | Transações |
 |---|---|
-| ![Dashboard](docs/dashboard.png) | ![Transações](docs/transacoes.png) |
+| ![Dashboard](docs/dashboard.png) | ![Transações](docs/transactions.png) |
 
 ## ✨ Funcionalidades
 
