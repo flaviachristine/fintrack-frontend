@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSummary } from "../hooks/useSummary";
-import { AlertTriangle, ArrowDown, ArrowUp, InboxIcon, LoaderIcon, Wallet } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, LoaderIcon, Wallet } from "lucide-react";
 import { getCurrentMonth, getYear } from "../utils/month";
 import { MonthPicker } from '../components/MonthPicker';
 import { SummaryCard } from '../components/SummaryCard';

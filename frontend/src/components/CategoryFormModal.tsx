@@ -2,7 +2,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useCategories } from '../hooks/useCategories';
 import type { Category } from '../types';
 import { useUpdateCategory } from '../hooks/useUpdateCategory';
 import { useCreateCategory } from '../hooks/useCreateCategory';
@@ -23,7 +22,6 @@ type CategoryFormModalProps = {
 
 export function CategoryFormModal({ onClose, category }: CategoryFormModalProps) {
 
-    const { data: categories} = useCategories();
     const createCategory = useCreateCategory();
     const updateCategory = useUpdateCategory();
 
@@ -40,7 +38,6 @@ export function CategoryFormModal({ onClose, category }: CategoryFormModalProps)
   });
 
   const selectedType = watch('type');
-  const filteredCategories = categories?.filter(category => category.type === selectedType);
   const isEditing = !!category;
       
 
