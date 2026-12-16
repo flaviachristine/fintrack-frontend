@@ -73,7 +73,7 @@ export function CategoriesPage() {
                 <div className="flex flex-col gap-2 items-start">
                   <h3 className="text-lg font-semibold">{category.name}</h3>
                   <p className="text-gray-600"><TypeBadge type={category.type} /></p>
-                </div>.................................. ........................
+                </div>
                 <div className="flex gap-2 ml-auto">
                   <button className="cursor-pointer" onClick={() => { handleEdit(category) }}>
                     <PencilIcon color="#E2E8F0" />

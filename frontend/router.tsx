@@ -6,6 +6,7 @@ import { AppLayout } from "../frontend/src/components/AppLayout"
 import { Navigate } from 'react-router';
 import { CategoriesPage } from "./src/pages/CategoriesPage";
 import { TransactionsPage } from "./src/pages/TransactionsPage";
+import { DashboardPage } from "./src/pages/DashboardPage";
 
 export const router = createBrowserRouter([
   { 
@@ -28,7 +29,7 @@ export const router = createBrowserRouter([
             element: <Navigate to="/dashboard" replace /> },
           { 
             path: '/dashboard', 
-            element: <h1>Dashboard</h1> 
+            element: <DashboardPage/>
           },
           { 
             path: '/transactions', 
